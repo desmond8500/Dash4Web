@@ -1,0 +1,19 @@
+<div class="container-fluid">
+
+  <h1 class="navbar-brand">
+    My App
+  </h1>
+
+  <div class="navbar-nav">
+    @for (item of menuItems; track $index) {
+      <a class="nav-link" [routerLink]="item.route">
+        <span class="nav-link-icon d-md-none d-lg-inline-block">
+          <i class="ti ti-{{ item.icon }}"></i>
+        </span>
+
+        {{ item.label }}
+      </a>
+    }
+  </div>
+
+</div>
