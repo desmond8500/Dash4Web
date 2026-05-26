@@ -32,7 +32,8 @@
             "styles": [
               "node_modules/@tabler/icons-webfont/dist/tabler-icons.min.css",
               "node_modules/@tabler/core/dist/css/tabler.min.css",
-              "src/styles.scss"
+              "src/styles.scss",
+              "src/app/assets/css/flexbox.scss"
             ],
             "scripts": [
               "node_modules/@tabler/core/dist/js/tabler.min.js"

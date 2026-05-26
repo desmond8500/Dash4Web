@@ -1,0 +1,232 @@
+{
+  "projects": [
+    {
+      "name": "xcvxcv",
+      "equipments": [
+        {
+          "id": "d9b712e1-6d2f-4b3f-b3d9-a8717f712d3c",
+          "type": "camera",
+          "x": 100,
+          "y": 100,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        }
+      ],
+      "id": "z0CNhgakaRI"
+    },
+    {
+      "name": "demo",
+      "equipments": [
+        {
+          "id": "d59a7bbf-6711-4dbe-b2ca-bb8938ec0433",
+          "type": "camera",
+          "x": 169,
+          "y": 254,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "b108c14b-66c9-48d8-ac67-55f17e28286f",
+          "type": "camera",
+          "x": 352,
+          "y": 240,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "cdbd048a-9631-4145-91d0-73171e55883c",
+          "type": "camera",
+          "x": 281,
+          "y": 407,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        }
+      ],
+      "id": "xLDDs84grDA"
+    },
+    {
+      "name": "xcvxcv",
+      "equipments": [],
+      "id": "i4GZBRtuR38"
+    },
+    {
+      "name": "demo",
+      "equipments": [],
+      "id": "FWNpWH55O_Q"
+    },
+    {
+      "name": "demo",
+      "equipments": [
+        {
+          "id": "596718e9-dd89-40eb-bb4c-97abf96ed5f7",
+          "type": "camera",
+          "x": 237.26092464753242,
+          "y": 136.9999999999999,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "35d2d9f8-5bc1-40f7-b168-5d0413559b16",
+          "type": "camera",
+          "x": 396.9999999999998,
+          "y": 408.2512626584709,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "1e1641a8-60b5-4e24-90a3-a2d3a016f4b5",
+          "type": "camera",
+          "x": 568,
+          "y": 153.0000000000001,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        }
+      ],
+      "id": "ng2FrK-fKUc"
+    },
+    {
+      "name": "525245",
+      "equipments": [
+        {
+          "id": "2e915986-3438-4972-a649-0dc31d5160e5",
+          "type": "camera",
+          "x": 339,
+          "y": 113,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "b9dabe77-7509-4c99-b4b0-3b8ed8617e02",
+          "type": "camera",
+          "x": 214,
+          "y": 128,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "7e9a22a1-ecd4-4740-9de9-ec3239a24279",
+          "type": "camera",
+          "x": 185,
+          "y": 207,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "de337c79-cc8d-467d-888a-727e03cc7860",
+          "type": "camera",
+          "x": 71,
+          "y": 202,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        }
+      ],
+      "id": "z3cvkS579wU"
+    },
+    {
+      "name": "",
+      "equipments": [
+        {
+          "id": "8de0281d-bd4a-4ff4-a288-d67e1cde36f8",
+          "type": "",
+          "x": 434.1666717529297,
+          "y": 365,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "2c133aeb-b65d-498e-b34c-84b2c8fdbce6",
+          "type": "",
+          "x": 210.1666717529297,
+          "y": 124,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "c311ddc9-3dde-4145-9629-3ce960c2f342",
+          "type": "",
+          "x": 563.1666717529297,
+          "y": 131,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        }
+      ],
+      "id": "WIoj8KR7CLU"
+    },
+    {
+      "name": "kiy",
+      "equipments": [],
+      "id": "qbJVMQPvO-s"
+    },
+    {
+      "name": "kiy22",
+      "equipments": [],
+      "id": "rgkVIWbUb7I"
+    },
+    {
+      "name": "525245",
+      "equipments": [
+        {
+          "id": "2e915986-3438-4972-a649-0dc31d5160e5",
+          "type": "camera",
+          "x": 100,
+          "y": 100,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "b9dabe77-7509-4c99-b4b0-3b8ed8617e02",
+          "type": "camera",
+          "x": 214,
+          "y": 128,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        },
+        {
+          "id": "7e9a22a1-ecd4-4740-9de9-ec3239a24279",
+          "type": "camera",
+          "x": 185,
+          "y": 207,
+          "width": 80,
+          "height": 80,
+          "rotation": 0,
+          "image": "assets/img/023-camera-de-securite-2.png"
+        }
+      ],
+      "id": "Jygf-1HJ-rA"
+    }
+  ],
+  "equipments": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}

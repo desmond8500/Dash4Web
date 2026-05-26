@@ -1,0 +1,206 @@
+<div class="row g-2 mt-1">
+
+  <div class="col-md-12">
+    <ng-template #content let-modal>
+      <div class="modal-header">
+        <h4 class="modal-title" id="modal-basic-title">Créer un projet</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="form-control" placeholder="Nom du projet" [(ngModel)]="projectName">
+      </div>
+      <div class="modal-footer">
+        @if(selectedProject){
+        <button type="button" class="btn btn-outline-secondary" (click)="saveProject()">Mettre à jour</button>
+        }
+        @if(!selectedProject){
+        <button type="button" class="btn btn-outline-secondary" (click)="saveProject()">Enregistrer</button>
+        }
+      </div>
+    </ng-template>
+
+  </div>
+
+  <div class="col-12">
+    <div class="btn-list align-items-center border border-secondary rounded p-2 bg-white">
+        <div class="dropdown open">
+          @if(!selectedProject){
+            <button class="btn btn-secondary dropdown-toggle" type="button" id="triggerId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" >
+              Projets {{ projets().length }}
+            </button>
+            <div class="dropdown-menu" aria-labelledby="triggerId">
+              @for (projet of projets(); track $index) {
+                <button class="dropdown-item" href="#" (click)="getProject(projet.id)">
+                  {{ projet.name }}
+                </button>
+              }
+              <button class="dropdown-item" href="#" (click)="open(content)">
+                Créer un projet
+              </button>
+            </div>
+          }
+          @if(selectedProject){
+            <button class="btn" (click)="open(content)">{{ selectedProject.name }}</button>
+          }
+        </div>
+
+        @if(!selectedProject){
+          <button (click)="saveProject()" class="btn">
+            <i class="ti ti-device-floppy" ngbTooltip="Sauvegarder le projet"></i>
+          </button>
+        }
+        @if(selectedProject){
+          <button (click)="updateProject()" class="btn">
+            <i class="ti ti-device-floppy" ngbTooltip="Mettre à jour le projet"></i>
+          </button>
+        }
+        <button (click)="getProjects()" class="btn btn-icon" ngbTooltip="Rafraîchir la liste des projets">
+          <i class="ti ti-arrow-badge-down"></i>
+        </button>
+
+        <button class="btn btn-icon" (click)="zoomIn()" ngbTooltip="Zoom avant">
+          <i class="ti ti-zoom-in"></i>
+        </button>
+        <button class="btn btn-icon" (click)="zoomOut()" ngbTooltip="Zoom arrière">
+          <i class="ti ti-zoom-out"></i>
+        </button>
+        <button class="btn btn-icon" (click)="resetView()" ngbTooltip="Réinitialiser la vue">
+          <i class="ti ti-refresh"></i>
+        </button>
+        <button class="btn btn-icon" (click)="reload()" ngbTooltip="Actualiser">
+          <i class="ti ti-refresh-alert"></i>
+        </button>
+        <div class="w-30">
+          <input type="file" class="form-control" (change)="uploadPlan($event)">
+        </div>
+        <div class="btn disabled">
+          X: {{ mouseX }} -  Y: {{ mouseY }}
+        </div>
+        <button class="btn btn-icon mb-1" (click)="exportPNG()">
+          <i class="ti ti-file-type-png"></i>
+        </button>
+        <button class="btn btn-icon mb-1" (click)="exportPDF()">
+          <i class="ti ti-file-type-pdf"></i>
+        </button>
+        <button class="btn btn-icon" (click)="toggleGrid()">
+          <i class="ti ti-grid-dots"></i>
+        </button>
+    </div>
+  </div>
+
+  <div class="col-1">
+    <div class="border border-secondary rounded text-center">
+      <h2>Model</h2>
+      <button class="btn btn-icon mb-1" (click)="addCamera()">
+        <i class="ti ti-square"></i>
+      </button>
+      <button class="btn btn-icon mb-1" (click)="addCamera()">
+        <i class="ti ti-circle"></i>
+      </button>
+      <button class="btn btn-icon mb-1" (click)="addCamera()">
+        <i class="ti ti-arrow-right"></i>
+      </button>
+      <button class="btn btn-icon mb-1" (click)="addCamera()">
+        <i class="ti ti-abc"></i>
+      </button>
+      <button class="btn btn-icon mb-1" (click)="addCamera()">
+        <i class="ti ti-star"></i>
+      </button>
+      <button class="btn btn-icon mb-1" (click)="addCamera()">
+        <i class="ti ti-hexagon"></i>
+      </button>
+
+    </div>
+    <div class="border border-secondary rounded text-center mt-2">
+      <h2>Demo</h2>
+      <button class="btn btn-icon mb-1" (click)="addCamera()">
+        <i class="ti ti-video"></i>
+      </button>
+      <button class="btn btn-icon mb-1" (click)="add_image()">
+        <i class="ti ti-photo"></i>
+      </button>
+      <button class="btn btn-icon mb-1" (click)="add_image()">
+        <img src="img/023-camera-de-securite-2.png" class="mx-auto" alt="Camera" style="width: 24px; height: 24px;">
+      </button>
+    </div>
+
+  </div>
+
+  <div class="col">
+    <div
+      #container
+      class="border border-secondary  rounded plan"
+      (dragover)="onDragOver($event)"
+      (drop)="onDrop($event)">
+    </div>
+  </div>
+
+  <div class="col-1">
+    <div class="border border-secondary rounded text-center">
+      <h2> SSI </h2>
+      <div class="text-center">
+        @for(equipement of incendie.equipments; track equipement.id){
+          <button class="btn btn-icon btn-danger mb-1">
+            <i class="ti ti-{{ equipement.icon }}"></i>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+@if(contextMenu().visible){
+  <div class="position-fixed bg-white shadow rounded border"
+  style="width: 200px; z-index:9999;" [style.left.px]="contextMenu().x" [style.top.px]="contextMenu().y" (click)="$event.stopPropagation()">
+
+    <button class="w-full btn" (click)="editEquipment()">
+      Modifier
+    </button>
+
+    <button class="w-full btn" (click)="duplicateEquipment()">
+      Dupliquer
+    </button>
+
+    <button class="w-full btn" (click)="deleteEquipment()">
+      Supprimer
+    </button>
+
+  </div>
+}
+
+@if(selectedEquipment()){
+  <div class="card position-fixed right-0 top-0 w-80 h-full bg-white shadow-xl z-50">
+    <div class="card-header">
+      <h3 class="card-title">Propriétés</h3>
+      <div class="card-actions">
+        <button class="btn btn-icon" (click)="closeProperties()">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+    </div>
+    <div class="p-2">
+      <label class="form-label">Type</label>
+      <input type="text" class="form-control" [value]="selectedEquipment()?.type">
+
+      <label class="form-label">Hauteur</label>
+      <input type="text" class="form-control" [value]="selectedEquipment()?.height">
+
+      <label class="form-label">Largeur</label>
+      <input type="text" class="form-control" [value]="selectedEquipment()?.width">
+
+      <div class="row g-2 mt-2">
+        <div class="col-md-6">
+          <button class="btn btn-secondary w-100" (click)="closeProperties()">
+            Fermer
+          </button>
+        </div>
+        <div class="col-md-6">
+          <button class="btn btn-primary w-100">
+            Enregistrer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+
