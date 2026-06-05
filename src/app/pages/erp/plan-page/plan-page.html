@@ -1,9 +1,28 @@
 <div class="row g-2 mt-1">
 
+  <div class="col-12">
+    <app-small-modal>
+
+      Demo du contenu du modal
+
+      <footer>
+        <button type="button" class="btn btn-secondary">Close</button>
+
+      </footer>
+
+    </app-small-modal>
+
+    <app-modal></app-modal>
+
+
+
+
+  </div>
+
   <div class="col-md-12">
     <ng-template #content let-modal>
       <div class="modal-header">
-        <h4 class="modal-title" id="modal-basic-title">Créer un projet</h4>
+        <h4 class="modal-title" id="modal-basic-title">{{ modalTitle() }}</h4>
         <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
       </div>
       <div class="modal-body">
@@ -11,7 +30,7 @@
       </div>
       <div class="modal-footer">
         @if(selectedProject){
-        <button type="button" class="btn btn-outline-secondary" (click)="saveProject()">Mettre à jour</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="updateProject()">Mettre à jour</button>
         }
         @if(!selectedProject){
         <button type="button" class="btn btn-outline-secondary" (click)="saveProject()">Enregistrer</button>
@@ -45,12 +64,12 @@
         </div>
 
         @if(!selectedProject){
-          <button (click)="saveProject()" class="btn">
+          <button (click)="saveProject()" class="btn btn-icon btn-danger">
             <i class="ti ti-device-floppy" ngbTooltip="Sauvegarder le projet"></i>
           </button>
         }
         @if(selectedProject){
-          <button (click)="updateProject()" class="btn">
+          <button (click)="updateProject()" class="btn btn-icon btn-danger">
             <i class="ti ti-device-floppy" ngbTooltip="Mettre à jour le projet"></i>
           </button>
         }
@@ -58,16 +77,16 @@
           <i class="ti ti-arrow-badge-down"></i>
         </button>
 
-        <button class="btn btn-icon" (click)="zoomIn()" ngbTooltip="Zoom avant">
+        <button class="btn btn-icon btn-azure" (click)="zoomIn()" ngbTooltip="Zoom avant">
           <i class="ti ti-zoom-in"></i>
         </button>
-        <button class="btn btn-icon" (click)="zoomOut()" ngbTooltip="Zoom arrière">
+        <button class="btn btn-icon btn-azure" (click)="zoomOut()" ngbTooltip="Zoom arrière">
           <i class="ti ti-zoom-out"></i>
         </button>
-        <button class="btn btn-icon" (click)="resetView()" ngbTooltip="Réinitialiser la vue">
+        <button class="btn btn-icon btn-azure" (click)="resetView()" ngbTooltip="Réinitialiser la vue">
           <i class="ti ti-refresh"></i>
         </button>
-        <button class="btn btn-icon" (click)="reload()" ngbTooltip="Actualiser">
+        <button class="btn btn-icon btn-purple" (click)="reload()" ngbTooltip="Actualiser">
           <i class="ti ti-refresh-alert"></i>
         </button>
         <div class="w-30">
@@ -76,13 +95,13 @@
         <div class="btn disabled">
           X: {{ mouseX }} -  Y: {{ mouseY }}
         </div>
-        <button class="btn btn-icon mb-1" (click)="exportPNG()">
+        <button class="btn btn-icon btn-cyan mb-1" (click)="exportPNG()">
           <i class="ti ti-file-type-png"></i>
         </button>
-        <button class="btn btn-icon mb-1" (click)="exportPDF()">
+        <button class="btn btn-icon btn-cyan mb-1" (click)="exportPDF()">
           <i class="ti ti-file-type-pdf"></i>
         </button>
-        <button class="btn btn-icon" (click)="toggleGrid()">
+        <button class="btn btn-icon btn-secondary" (click)="toggleGrid()">
           <i class="ti ti-grid-dots"></i>
         </button>
     </div>
@@ -202,5 +221,9 @@
     </div>
   </div>
 }
+
+
+
+
 
 

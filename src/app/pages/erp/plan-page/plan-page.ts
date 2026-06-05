@@ -5,14 +5,18 @@ import { Equipment } from '../../../models/equipement';
 import { PlanService } from '../../../services/erp/plan-service';
 import { FormsModule } from '@angular/forms';
 import { ModalDismissReasons, NgbModal, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { SmallModal } from '../../../modals/small-modal/small-modal';
+import { Modal } from '../../../modals/modal/modal';
 
 @Component({
   selector: 'app-plan-page',
-  imports: [FormsModule, NgbTooltipModule],
+  imports: [FormsModule, NgbTooltipModule, SmallModal, Modal],
   templateUrl: './plan-page.html',
   styleUrl: './plan-page.scss',
 })
 export class PlanPage {
+
+
   // Modal
   private modalService = inject(NgbModal);
   closeResult: WritableSignal<string> = signal('');
@@ -38,6 +42,8 @@ export class PlanPage {
         return `with: ${reason}`;
     }
   }
+
+  modalTitle = signal('Nouveau projet');
 
   // Services
   _main = inject(MainService);
@@ -207,35 +213,36 @@ export class PlanPage {
   }
 
   // Add camera
+  addCarre() {
+    const equipment: Equipment = this._plan.createEquipment();
+
+    this.equipments.update((items) => [...items, equipment]);
+    this.drawEquipment(equipment);
+  }
+  // Add camera
   addCamera() {
-    const equipment: Equipment = {
-      id: crypto.randomUUID(),
-      type: 'camera',
-      x: 100,
-      y: 100,
-      width: 80,
-      height: 80,
-      rotation: 0,
-      image: 'assets/img/023-camera-de-securite-2.png',
-    };
+    const equipment: Equipment = this._plan.createEquipment();
 
     this.equipments.update((items) => [...items, equipment]);
     this.drawEquipment(equipment);
   }
 
   // Draw
-  drawEquipment(equipment: Equipment) {
-    const rect = this._plan.addRect(equipment.x, equipment.y);
+  drawEquipment(equipment: Equipment, type: string = 'carre') {
+    let equip = null;
+    if (type === 'carre') {
+      equip = this._plan.addRect(equipment.x, equipment.y);
+    }
 
-    rect.on('dragend', () => {
-      this.updateEquipmentPosition(equipment.id, rect.x(), rect.y());
+    equip?.on('dragend', () => {
+      this.updateEquipmentPosition(equipment.id, equip.x(), equip.y());
     });
 
-    rect.on('click', () => {
-      this.selectEquipment(rect);
+    equip?.on('click', () => {
+      this.selectEquipment(equip);
     });
 
-    // rect.on('dragstart', () => {
+    // equip.on('dragstart', () => {
     //   this.stage.draggable(false);
     // });
 
@@ -249,7 +256,7 @@ export class PlanPage {
     //   rect.y(Math.round(rect.y() / gridSize) * gridSize);
     // });
 
-    rect.on('contextmenu', (e) => {
+    equip?.on('contextmenu', (e) => {
       e.evt.preventDefault();
 
       const pointer = this.stage.getPointerPosition();
@@ -266,7 +273,7 @@ export class PlanPage {
       });
     });
 
-    this.equipmentLayer.add(rect);
+    this.equipmentLayer.add(equip!);
     this.equipmentLayer.draw();
   }
 

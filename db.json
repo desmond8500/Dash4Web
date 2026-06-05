@@ -1,5 +1,6 @@
 {
-  "projects": [
+  "clients": [],
+  "projets": [
     {
       "name": "xcvxcv",
       "equipments": [
@@ -225,8 +226,19 @@
         }
       ],
       "id": "Jygf-1HJ-rA"
+    },
+    {
+      "name": "",
+      "equipments": [],
+      "id": "Zly56NcKGq4"
+    },
+    {
+      "name": "ertertert",
+      "equipments": [],
+      "id": "vqYy3amUgl8"
     }
   ],
+  "invoices": [],
   "equipments": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

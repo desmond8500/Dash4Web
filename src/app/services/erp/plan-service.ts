@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, } from '@angular/core';
 import jsPDF from 'jspdf';
 import Konva from 'konva';
+import { Equipment } from '../../models/equipement';
 
 @Injectable({
   providedIn: 'root',
@@ -13,23 +14,23 @@ export class PlanService {
 
   // Json server
   saveProject(data: any) {
-    return this.http.post(`${this.api}/projects`, data);
+    return this.http.post(`${this.api}/projets`, data);
   }
 
   getProjects() {
-    return this.http.get(`${this.api}/projects`);
+    return this.http.get(`${this.api}/projets`);
   }
 
   getProject(id: number) {
-    return this.http.get(`${this.api}/projects/${id}`);
+    return this.http.get(`${this.api}/projets/${id}`);
   }
 
   updateProject(id: number, data: any) {
-    return this.http.put(`${this.api}/projects/${id}`, data);
+    return this.http.put(`${this.api}/projets/${id}`, data);
   }
 
   deleteProject(id: number) {
-    return this.http.delete(`${this.api}/projects/${id}`);
+    return this.http.delete(`${this.api}/projets/${id}`);
   }
 
   saveEquipment(data: any) {
@@ -85,6 +86,20 @@ export class PlanService {
     }
   }
 
+  createEquipment(){
+    const equipment: Equipment = {
+      id: crypto.randomUUID(),
+      type: 'camera',
+      x: 100,
+      y: 100,
+      width: 80,
+      height: 80,
+      rotation: 0,
+      image: 'assets/img/023-camera-de-securite-2.png',
+    };
+    return equipment;
+  }
+
   // Create rect
   addRect(x: number, y: number, stage?: any) {
     const rect = new Konva.Rect({
@@ -107,6 +122,28 @@ export class PlanService {
     // });
 
     return rect;
+  }
+  // Create circle
+  addCircle(x: number, y: number, stage?: any) {
+    const circle = new Konva.Circle({
+      id: crypto.randomUUID(),
+      x: x,
+      y: y,
+      radius: 25,
+      fill: '#2563eb',
+      cornerRadius: 10,
+      draggable: true,
+      type: 'circle',
+    });
+    // circle.on('dragstart', () => {
+    //   stage.draggable(false);
+    // });
+
+    // circle.on('dragend', () => {
+    //   stage.draggable(true);
+    // });
+
+    return circle;
   }
 
 

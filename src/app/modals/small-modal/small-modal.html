@@ -1,0 +1,19 @@
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Modal title</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <ng-content #content>
+
+    </ng-content>
+
+  </div>
+  <div class="p-2 bg-light">
+    <ng-content select="footer">
+
+    </ng-content>
+  </div>
+</ng-template>
+
+<button class="btn btn-outline-primary mb-2 me-2" (click)="openSm(content)">Small modal</button>

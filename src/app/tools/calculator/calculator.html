@@ -1,0 +1,86 @@
+<div class="card border-primary" style="width: 18rem;">
+  <div class="card-header border-primary">
+    <h5 class="card-title">Calculator</h5>
+    <div class="card-actions">
+
+    </div>
+  </div>
+  <div class="p-2">
+    <div class="row g-1">
+      <div class="col-12 text-end">
+        <div class="border rounded p-2 border-secondary">
+
+          <div class="text-muted">
+            @if(number1 !== 0){
+              {{ number1 }}
+            }
+            @if( operation !== ''){
+              {{ operation }}
+            }
+            @if(number2 !== 0){
+              {{ number2 }}
+            }
+          </div>
+          <div class="fs-1">{{ result }}</div>
+
+        </div>
+      </div>
+      <div class="col-md-9 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="clear()">C</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="setOperation('/')">/</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(1)">1</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(2)">2</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(3)">3</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="setOperation('*')">*</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(4)">4</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(5)">5</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(6)">6</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="setOperation('+')">+</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(7)">7</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(8)">8</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(9)">9</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="setOperation('-')">-</button>
+      </div>
+      <div class="col-md-6 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="calculate()">=</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="getNumber(0)">0</button>
+      </div>
+      <div class="col-md-3 mb-1">
+        <button class="btn btn-primary w-100 number" (click)="addDecimal()">,</button>
+      </div>
+
+    </div>
+
+
+
+
+  </div>
+</div>
